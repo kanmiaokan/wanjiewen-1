@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Video Player + IMA VAST</title>
+
+<!-- Video.js -->
+<link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+<!-- Google IMA SDK（关键升级） -->
+<script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.wrapper {
+  width: 600px;
+  max-width: 95%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<video
+  id="player"
+  class="video-js vjs-big-play-centered"
+  controls
+  width="100%"
+  height="340"
+>
+  <source src="https://stream.mux.com/BqxU01yqT5qWO5XAJcyLN9CqckR7wBcyeP0161501zC68I.m3u8" type="application/x-mpegURL">
+</video>
+
+</div>
+
+<script>
+var player = videojs('player');
+
+// IMA 广告配置
+player.ready(function () {
+
+  player.ima({
+    adTagUrl: "https://vast.yomeno.xyz/vast?spot_id=1489858"
+  });
+
+  player.ima.initializeAdDisplayContainer();
+  player.ima.requestAds();
+
+});
+</script>
+
+</body>
+</html>
